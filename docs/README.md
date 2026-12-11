@@ -1,6 +1,6 @@
 # Architectuurdocumentatie BouwtjeLopen
 
-Deze map beschrijft de huidige en bedoelde architectuur van BouwtjeLopen.
+Deze map beschrijft de architectuur van BouwtjeLopen, met de Android/Kotlin-Multiplatform-app als client en een apart beheerde Go-backend.
 
 - [Flowdiagram](flow-diagram.md)
 - [Componentdiagram](component-diagram.md)
@@ -9,6 +9,8 @@ Deze map beschrijft de huidige en bedoelde architectuur van BouwtjeLopen.
 - [Permissies](permissions.md)
 - [Systeemdiagram](system-diagram.md)
 
-## Huidige status
+## Backend en API
 
-De Android/Kotlin-Multiplatform-client is aanwezig en communiceert via Ktor HTTP naar `http://10.0.2.2:8080`. In de huidige servermodule bestaat alleen het Ktor-startpunt met `GET /`; de routes `/projects`, `/woningen` en `/notities` worden door de client gebruikt, maar zijn nog niet in de servermodule geïmplementeerd.
+De app gebruikt Ktor Client voor HTTP-verkeer. De backend is een afzonderlijke Go-service en maakt geen deel uit van deze repository. De client verwacht de routes `/projects`, `/woningen` en `/notities`; de backendimplementatie en eventuele opslaglaag zijn hier niet beschikbaar om te controleren.
+
+De huidige `ApiConfig.BASE_URL` is `http://10.0.2.2:8080`, een ontwikkeladres dat vanuit een Android-emulator naar de hostmachine verwijst. Stel dit adres af op waar de Go-backend bereikbaar is voor het doelplatform. De repository bevat ook een Ktor `:server`-module, maar die is niet de aparte Go-backend en wordt niet beschreven als onderdeel van de systeemarchitectuur.

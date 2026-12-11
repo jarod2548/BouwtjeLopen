@@ -8,7 +8,7 @@ flowchart LR
         AndroidApp
         ComposeUI[Compose UI]
         SharedLogic[Shared Kotlin/JVM/KMP-logica]
-        KtorClient[Ktor HTTP-client]
+        KtorClient[Ktor Client]
         Mic[Microfoon via AudioRecord]
         AndroidApp --> ComposeUI
         AndroidApp --> SharedLogic
@@ -16,28 +16,28 @@ flowchart LR
         SharedLogic --> Mic
     end
 
-    subgraph BackEnd["Lokale backend"]
-        KtorServer[Ktor Netty-server]
-        RootEndpoint["GET / - huidig root-endpoint"]
-        ProjectEndpoint["GET/POST /projects - client verwacht"]
-        WoningEndpoint["GET/POST /woningen - client verwacht"]
-        NotitieEndpoint["GET/POST /notities - client verwacht"]
-        KtorServer --> RootEndpoint
-        KtorServer -. nog te implementeren .-> ProjectEndpoint
-        KtorServer -. nog te implementeren .-> WoningEndpoint
-        KtorServer -. nog te implementeren .-> NotitieEndpoint
+    subgraph BackEnd["Aparte backend (buiten deze repository)"]
+        GoAPI[Go API]
+        ProjectEndpoint["/projects - client verwacht"]
+        WoningEndpoint["/woningen - client verwacht"]
+        NotitieEndpoint["/notities - client verwacht"]
+        GoAPI --> ProjectEndpoint
+        GoAPI --> WoningEndpoint
+        GoAPI --> NotitieEndpoint
     end
 
     subgraph Data["Gegevensmodel"]
         Project[(Project)]
         Woning[(Woning)]
         Notitie[(Notitie)]
-        ProjectEndpoint -. beheren .-> Project
-        WoningEndpoint -. beheren .-> Woning
-        NotitieEndpoint -. beheren .-> Notitie
+        ProjectEndpoint -. data .-> Project
+        WoningEndpoint -. data .-> Woning
+        NotitieEndpoint -. data .-> Notitie
         Project -->|1:N| Woning
         Woning -->|1:N| Notitie
     end
 
-    KtorClient -->|HTTP JSON op poort 8080| KtorServer
+    KtorClient -->|HTTP JSON; basis-URL instelbaar| GoAPI
 ```
+
+De client is momenteel geconfigureerd met `http://10.0.2.2:8080`, het gebruikelijke hostadres vanuit een Android-emulator. De Go-backend moet op dat adres bereikbaar zijn tijdens lokale ontwikkeling, of de basis-URL moet worden aangepast. Backenddeployment, opslag en netwerkbeveiliging zijn buiten deze repository.

@@ -12,7 +12,7 @@ flowchart LR
         ProjectApi[ProjectApi]
         WoningApi[WoningApi]
         NotitieApi[NotitieApi]
-        HttpClient[Ktor HttpClient]
+        HttpClient[Ktor Client]
         Audio[MicrophoneRecorder]
         AndroidAudio[AndroidMicrophoneRecorder]
     end
@@ -23,12 +23,11 @@ flowchart LR
         Theme[UI-theme]
     end
 
-    subgraph Server["Ktor-server"]
-        Netty[Netty:8080]
-        RootRoute["GET /"]
-        ProjectRoutes["Bedoelde routes: /projects"]
-        WoningRoutes["Bedoelde routes: /woningen"]
-        NotitieRoutes["Bedoelde routes: /notities"]
+    subgraph Backend["Aparte Go-backend"]
+        GoAPI[Go API]
+        ProjectRoutes["Client verwacht: /projects"]
+        WoningRoutes["Client verwacht: /woningen"]
+        NotitieRoutes["Client verwacht: /notities"]
     end
 
     MainActivity --> App
@@ -46,7 +45,7 @@ flowchart LR
     ProjectApi --> HttpClient
     WoningApi --> HttpClient
     NotitieApi --> HttpClient
-    HttpClient -->|HTTP JSON| Netty
+    HttpClient -->|HTTP JSON| GoAPI
 
     ProjectApi --> DTO
     WoningApi --> DTO
@@ -56,8 +55,7 @@ flowchart LR
     AndroidAudio -. implementeert .-> Audio
     MainActivity -. Koin singleton .-> AndroidAudio
 
-    Netty --> RootRoute
-    Netty -. nog te implementeren .-> ProjectRoutes
-    Netty -. nog te implementeren .-> WoningRoutes
-    Netty -. nog te implementeren .-> NotitieRoutes
+    GoAPI --> ProjectRoutes
+    GoAPI --> WoningRoutes
+    GoAPI --> NotitieRoutes
 ```

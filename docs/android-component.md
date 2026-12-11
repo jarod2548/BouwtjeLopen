@@ -11,7 +11,7 @@ flowchart TB
         Compose[Jetpack Compose]
         Navigation[Navigation Compose]
         AudioRecord[Android AudioRecord]
-        Network[Android/Ktor HTTP-stack]
+        Network[Ktor Client / Android HTTP-stack]
     end
 
     subgraph SharedModule["Shared module"]

@@ -21,14 +21,14 @@ flowchart TD
     AskMic -->|Toegewezen| MicReady
     AskMic -->|Geweigerd| MicUnavailable[Microfoon niet beschikbaar]
 
-    Internet --> Api[Ktor kan HTTP-verkeer starten]
+    Internet --> Api[App kan HTTP-verkeer starten naar Go-backend]
     MicReady[AndroidMicrophoneRecorder gestart]
     Camera --> CameraStatus["Camera is gedeclareerd; ontbreekt momenteel als actie in de aangehaalde UI-flow"]
 ```
 
 | Permission / feature | Gebruik in de code | Android-gate |
 |---|---|---|
-| `INTERNET` | Ktor-verzoeken naar de lokale server | Geen runtime-request |
+| `INTERNET` | HTTP-verzoeken via Ktor Client naar de aparte Go-backend | Geen runtime-request |
 | `ACCESS_LOCAL_NETWORK` | Toegang tot het lokale netwerk | Runtime-request op Android SDK 37+ |
 | `RECORD_AUDIO` | `AndroidMicrophoneRecorder` gebruikt `AudioRecord` | Runtime-request |
 | `CAMERA` | Gedeclareerd; wordt momenteel niet aangeroepen in de bekeken UI-flow | Runtime-request indien later gebruikt |
